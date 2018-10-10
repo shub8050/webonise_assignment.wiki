@@ -90,11 +90,7 @@ server{
 
 }
 ```
-### Step 6: Add the IP details to the host file in /etc/hosts:
-`52.197.141.20 wordpress.weboapps.com drupal.weboapps.com` <br/>
-And restart nginx: `service nginx restart`
-
-### Step 7: Enter the wordpress mysql db container and create a script that will generate the backup of mysql db. 
+### Step 6: Enter the wordpress mysql db container and create a script that will generate the backup of mysql db. 
 Make this script executable : `chmod +x upload.sh` <br/>
 This script will also upload the backup to s3 bucket everyday and create a backup retention period of 7 days. <br/>
 Also create a crontab record for running the script daily at 1 hr 1 min : 01 01 * * * sh /upload.sh
@@ -109,3 +105,7 @@ mysqldump -uwordpress -pwordpress wordpress > "/root/mysqlbackup/$name-Wordpress
 s3cmd put "/root/mysqlbackup/$name-Wordpress.sql" s3://mysql-wordpress/
 find /root/mysqlbackup/ -type f -name '*.sql' -mtime +7 -exec rm {} \;
 ```
+### Step 7: Repeat the above step for drupal mysql db container.
+### Step 8: Add the IP details to the host file in /etc/hosts:
+`52.197.141.20 wordpress.weboapps.com drupal.weboapps.com` <br/>
+And restart nginx: `service nginx restart`
